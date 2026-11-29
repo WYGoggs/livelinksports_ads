@@ -3,7 +3,23 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>LiveLink Sports 5K Run • 2026</title>
+    <title>LiveLink Sports 5K Run 2026 | Casper, WY</title>
+    <meta name="description" content="Recap of the first LiveLink Sports 5K Run, held April 25, 2026 in Casper, Wyoming. Event details, course map, and official LiveLink Sports hats.">
+    <link rel="canonical" href="https://livelinksports.com/5k/">
+    <link rel="icon" href="/favicon.png" type="image/png">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <meta name="theme-color" content="#0a0a0a">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="LiveLink Sports">
+    <meta property="og:title" content="LiveLink Sports 5K Run 2026">
+    <meta property="og:description" content="Thank you to everyone who ran the first LiveLink Sports 5K in Casper, WY on April 25, 2026.">
+    <meta property="og:url" content="https://livelinksports.com/5k/">
+    <meta property="og:image" content="https://livelinksports.com/5k/hats-web.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -12,18 +28,33 @@
           background: linear-gradient(135deg, #0a0a0a, #121212);
           color: #fff;
           min-height: 100vh;
+          line-height: 1.5;
         }
+        a { color: #00ff7f; }
+
+        /* Top nav */
+        .topnav {
+          display: flex;
+          justify-content: center;
+          gap: 24px;
+          padding: 20px;
+        }
+        .topnav a { text-decoration: none; }
+        .topnav a:hover, .topnav a:focus-visible { text-decoration: underline; }
+
         header {
-          padding: 80px 20px;
+          padding: 40px 20px 60px;
           text-align: center;
           background: radial-gradient(circle at top, #00ff7f33, transparent 70%);
         }
         h1 {
           font-size: 3rem;
+          line-height: 1.15;
           background: linear-gradient(90deg, #00ff7f, #00b347);
           -webkit-background-clip: text;
+          background-clip: text;
           -webkit-text-fill-color: transparent;
-          text-shadow: 0 0 30px #00ff7f55;
+          filter: drop-shadow(0 0 20px rgba(0, 255, 127, 0.3));
         }
         h2 {
           margin-top: 20px;
@@ -32,17 +63,18 @@
         }
         .badge {
           display: inline-block;
-          margin-top: 25px;
-          padding: 8px 18px;
+          margin-top: 30px;
+          padding: 12px 24px;
           border-radius: 30px;
           border: 1px solid #00ff7f;
           color: #00ff7f;
+          font-size: 1.1rem;
           font-weight: bold;
           letter-spacing: 1px;
         }
-        section {
+        main {
           max-width: 900px;
-          margin: 60px auto;
+          margin: 40px auto;
           padding: 0 20px;
         }
         .card {
@@ -57,9 +89,11 @@
           margin-bottom: 15px;
           font-size: 1.5rem;
         }
+        .card p { color: #ccc; }
+        .card p strong { color: #fff; }
         .details {
           display: grid;
-          grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+          grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
           gap: 20px;
         }
         .detail {
@@ -70,16 +104,32 @@
         }
         .detail span {
           display: block;
-          color: #777;
+          color: #9a9a9a;
           font-size: 0.9rem;
           margin-bottom: 6px;
         }
         .detail strong {
           font-size: 1.1rem;
         }
+        .photo {
+          display: block;
+          width: 100%;
+          height: auto;
+          border-radius: 15px;
+          border: 1px solid #00ff7f33;
+          box-shadow: 0 0 25px #000;
+        }
+        .note {
+          margin-top: 15px;
+          font-size: 0.9rem;
+          color: #9a9a9a !important;
+        }
+        .map-link { display: block; margin-top: 20px; }
+        .map-link:focus-visible { outline: 2px solid #00ff7f; outline-offset: 4px; border-radius: 15px; }
+        .hats { margin-top: 20px; }
         .cta {
           text-align: center;
-          margin: 80px 20px;
+          margin: 60px 20px;
         }
         .button {
           display: inline-block;
@@ -93,54 +143,47 @@
           box-shadow: 0 0 30px #00ff7f99;
           transition: transform 0.3s ease, box-shadow 0.3s ease;
         }
-        .button:hover {
+        .button:hover, .button:focus-visible {
           transform: scale(1.05);
           box-shadow: 0 0 45px #00ff7f;
+          outline: none;
         }
         footer {
           text-align: center;
           padding: 30px;
-          color: #777;
+          color: #999;
           font-size: 0.9rem;
         }
-        footer a {
-          color: #00ff7f;
-          text-decoration: none;
-        }
+        footer a { text-decoration: none; }
+        footer a:hover { text-decoration: underline; }
         @media (max-width: 600px) {
           h1 { font-size: 2.2rem; }
+          .card { padding: 22px; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+          * { animation: none !important; transition: none !important; }
         }
     </style>
 </head>
 <body>
+<nav class="topnav">
+    <a href="/">&larr; Home</a>
+    <a href="https://linktr.ee/livelinksports" target="_blank" rel="noopener">Download the App</a>
+</nav>
 <header>
-    <div style="padding:20px; text-align:center;">
-        <a href="/" style="color:#00ff7f; text-decoration:none; margin-right:20px;">
-            ← Home
-        </a>
-        <a href="https://linktr.ee/livelinksports"
-           target="_blank"
-           style="color:#00ff7f; text-decoration:none;">
-            Download the App
-        </a>
-    </div>
     <h1>LiveLink Sports</h1>
     <h2>2026 5K Run</h2>
-    <div style="padding:30px; text-align:center;">
-        <div class="badge" style="font-size: 1.1rem; padding: 12px 24px;">
-            RACE COMPLETED — April 25, 2026
-        </div>
-    </div>
+    <div class="badge">RACE COMPLETED: April 25, 2026</div>
 </header>
-<section>
-    <div class="card">
+<main>
+    <section class="card">
         <h3>About the Event</h3>
         <p>
-            Thank you to everyone who participated in the <strong>LiveLink Sports First 5K Run</strong>!
+            Thank you to everyone who participated in the <strong>first LiveLink Sports 5K Run</strong>!
             It was a great day of fitness, community, and fun in Casper, WY.
         </p>
-    </div>
-    <div class="card">
+    </section>
+    <section class="card">
         <h3>Event Details</h3>
         <div class="details">
             <div class="detail">
@@ -153,65 +196,39 @@
             </div>
             <div class="detail">
                 <span>Distance</span>
-                <strong>5 Kilometers (3.10686 Miles)</strong>
+                <strong>5 km (3.1 miles)</strong>
             </div>
             <div class="detail">
                 <span>Participants</span>
-                <strong>All ages & skill levels</strong>
+                <strong>All ages &amp; skill levels</strong>
             </div>
         </div>
-    </div>
-    <div class="card">
-        <h3>Official 5K Course Map</h3>
-        <p style="margin-bottom: 20px; color:#ccc;">
-            The map below shows a potential future LiveLink Sports 5K route.
-        </p>
-        <a href="https://maps.app.goo.gl/sRPca4Whew8uNF729?g_st=a"
-           target="_blank">
-            <img
-                    src="route-map.png"
-                    alt="LiveLink Sports 5K Route Map"
-                    style="
-                width:100%;
-                border-radius: 15px;
-                border: 1px solid #00ff7f33;
-                box-shadow: 0 0 25px #000;
-            ">
+    </section>
+    <section class="card">
+        <h3>Course Map</h3>
+        <p>A possible route for a future LiveLink Sports 5K, running 3.1 miles along Garden Creek Rd in Casper.</p>
+        <a class="map-link" href="https://maps.app.goo.gl/sRPca4Whew8uNF729?g_st=a" target="_blank" rel="noopener">
+            <img class="photo" src="route-map.jpg" width="1200" height="1059" loading="lazy" decoding="async"
+                 alt="Satellite map of a 3.1 mile route along Garden Creek Rd in Casper, WY, ending near 2306 Garden Creek Heights">
         </a>
-        <p style="margin-top: 15px; font-size: 0.9rem; color:#777;">
-            Tap the map to view the interactive route in Google Maps.
-        </p>
-    </div>
-    <div class="card">
+        <p class="note">Tap the map to open the interactive route in Google Maps.</p>
+    </section>
+    <section class="card">
         <h3>Registration Closed</h3>
-        <p style="color:#ccc;">
-            Registration for the 2026 5K Run is now closed. Thank you to all who participated!
-        </p>
-    </div>
-    <div class="card">
+        <p>Registration for the 2026 5K Run is now closed. Thank you to all who participated!</p>
+    </section>
+    <section class="card">
         <h3>Official LiveLink Sports Hats</h3>
-        <img
-                src="hats.jpg"
-                alt="LiveLink Sports 5K Hat"
-                style="
-            width:100%;
-            max-width: 500px;
-            display: block;
-            margin: 0 auto 20px auto;
-            border-radius: 15px;
-            border: 1px solid #00ff7f33;
-            box-shadow: 0 0 25px #000;
-        "
-        >
-    </div>
+        <p>Our trucker hats come in six colors. Email us if you'd like one.</p>
+        <img class="photo hats" src="hats-web.jpg" width="1200" height="399" loading="lazy" decoding="async"
+             alt="Six LiveLink Sports trucker hats in different colors, each with the LiveLink Sports eye logo">
+    </section>
     <div class="cta">
-        <a href="mailto:sports.livelink@gmail.com" class="button">
-            Email any questions
-        </a>
+        <a href="mailto:sports.livelink@gmail.com" class="button">Email any questions</a>
     </div>
-</section>
+</main>
 <footer>
-    © 2026 LiveLink Sports
+    &copy; 2026 LiveLink Sports &middot; <a href="/">Home</a>
 </footer>
 </body>
 </html>

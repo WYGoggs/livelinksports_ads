@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LiveLink Rotations</title>
+    <meta name="robots" content="noindex, nofollow">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&family=Roboto+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root{
+          --bg-0:#0a0a0a;
+          --bg-1:#1a1a1a;
+          --green:#00ff7f;
+          --green-dim:#00b347;
+          --panel:#141414;
+          --panel-line:#262626;
+          --text-dim:#9a9a9a;
+          --amber:#ffb020;
+          --gray-chip:#3a3a3a;
+          --red:#ff5c5c;
+        }
+        *{margin:0;padding:0;box-sizing:border-box;}
+        html{scroll-behavior:smooth;}
+        body{
+          font-family:'Roboto',sans-serif;
+          background:linear-gradient(135deg,var(--bg-0),var(--bg-1));
+          color:#fff;
+          min-height:100vh;
+        }
+        a{color:inherit;}
+
+        /* ---------- NAV ---------- */
+        nav{
+          display:flex;justify-content:space-between;align-items:center;
+          padding:22px 6vw;
+          border-bottom:1px solid var(--panel-line);
+        }
+        nav .brand{font-weight:900;letter-spacing:.5px;font-size:1.05rem;}
+        nav .brand span{color:var(--green);}
+        nav a.navlink{font-size:.85rem;color:var(--text-dim);text-decoration:none;margin-left:28px;}
+        nav a.navlink:hover{color:#fff;}
+
+        /* ---------- HERO ---------- */
+        header.hero{
+          text-align:center;
+          padding:70px 6vw 40px;
+        }
+        .eyebrow{
+          display:inline-block;
+          font-family:'Roboto Mono',monospace;
+          font-size:.72rem;letter-spacing:2px;text-transform:uppercase;
+          color:var(--green);
+          border:1px solid var(--green-dim);
+          border-radius:20px;
+          padding:6px 14px;
+          margin-bottom:22px;
+          opacity:0;
+          animation:fadeUp .6s ease forwards;
+        }
+        h1{
+          font-size:clamp(2.1rem,5vw,3.4rem);
+          line-height:1.08;
+          font-weight:900;
+          opacity:0;
+          animation:fadeUp .6s ease .1s forwards;
+        }
+        h1 .grad{
+          background:linear-gradient(90deg,#00ff7f,#00b347);
+          -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+        }
+        p.subtitle{
+          max-width:560px;margin:20px auto 0;
+          font-size:1.05rem;color:var(--text-dim);line-height:1.6;
+          opacity:0;
+          animation:fadeUp .6s ease .2s forwards;
+        }
+        .hero-ctas{margin-top:34px;display:flex;gap:16px;justify-content:center;flex-wrap:wrap;
+          opacity:0;animation:fadeUp .6s ease .3s forwards;}
+        .btn{
+          display:inline-block;padding:14px 28px;font-size:.95rem;font-weight:700;
+          text-decoration:none;color:#fff;border:2px solid var(--green);border-radius:50px;
+          background:transparent;transition:all .25s ease;cursor:pointer;
+          font-family:'Roboto',sans-serif;
+        }
+        .btn:hover{background:var(--green);color:#000;box-shadow:0 0 20px var(--green);transform:scale(1.04);}
+        .btn.ghost{border-color:var(--panel-line);color:var(--text-dim);}
+        .btn.ghost:hover{background:transparent;box-shadow:none;color:#fff;border-color:#555;transform:none;}
+
+        @keyframes fadeUp{from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:translateY(0);}}
+
+        /* ---------- TV WALL (signature element) ---------- */
+        .wall-section{padding:30px 6vw 80px;}
+        .wall-meta{
+          display:flex;justify-content:space-between;align-items:center;
+          max-width:1100px;margin:0 auto 22px;flex-wrap:wrap;gap:16px;
+        }
+        .wall-meta h2{font-size:1rem;color:var(--text-dim);font-weight:400;font-family:'Roboto Mono',monospace;letter-spacing:.5px;}
+        .wall-meta h2 b{color:#fff;}
+
+        .screen-stepper{
+          display:flex;align-items:center;gap:14px;
+          background:var(--panel);border:1px solid var(--panel-line);
+          border-radius:30px;padding:8px 8px 8px 18px;
+        }
+        .screen-stepper label{
+          font-family:'Roboto Mono',monospace;font-size:.72rem;color:var(--text-dim);
+          text-transform:uppercase;letter-spacing:.5px;
+        }
+        .stepper-controls{display:flex;align-items:center;gap:0;}
+        .step-btn{
+          width:30px;height:30px;border-radius:50%;
+          border:1px solid var(--panel-line);background:transparent;color:#fff;
+          font-size:1rem;cursor:pointer;display:flex;align-items:center;justify-content:center;
+          transition:all .2s ease;
+        }
+        .step-btn:hover{border-color:var(--green);color:var(--green);}
+        .step-btn:disabled{opacity:.3;cursor:not-allowed;}
+        .step-btn:disabled:hover{border-color:var(--panel-line);color:#fff;}
+        #screenCount{
+          width:34px;text-align:center;font-family:'Roboto Mono',monospace;font-weight:600;font-size:.95rem;
+        }
+
+        /* ---------- FILTERS ---------- */
+        .filters{
+          max-width:1100px;margin:0 auto 26px;
+          background:var(--panel);border:1px solid var(--panel-line);border-radius:16px;
+          padding:20px 22px;
+          display:flex;flex-direction:column;gap:16px;
+        }
+        .filter-group{display:flex;flex-direction:column;gap:10px;}
+        .filter-group .filter-label{
+          font-family:'Roboto Mono',monospace;font-size:.7rem;letter-spacing:.5px;text-transform:uppercase;
+          color:var(--text-dim);
+        }
+        .filter-group .filter-label small{
+          display:block;font-size:.68rem;text-transform:none;letter-spacing:0;color:#666;margin-top:2px;
+          font-family:'Roboto',sans-serif;
+        }
+        .subgroup{display:flex;flex-direction:column;gap:8px;margin-top:4px;}
+        .subgroup .sub-label{
+          font-family:'Roboto Mono',monospace;font-size:.66rem;letter-spacing:.5px;text-transform:uppercase;
+          color:#555;
+        }
+        /*noinspection CssUnusedSymbol*/
+        .chip-row{display:flex;flex-wrap:wrap;gap:8px;}
+        /*noinspection CssUnusedSymbol*/
+        .chip{
+          font-family:'Roboto Mono',monospace;font-size:.75rem;font-weight:600;
+          padding:7px 14px;border-radius:20px;cursor:pointer;
+          border:1px solid var(--green-dim);
+          background:rgba(0,255,127,0.10);color:var(--green);
+          transition:all .18s ease;user-select:none;
+        }
+        /*noinspection CssUnusedSymbol*/
+        .chip:hover{transform:translateY(-1px);}
+        /*noinspection CssUnusedSymbol*/
+        .chip.chip-off{
+          border-color:var(--panel-line);background:transparent;color:#666;
+          text-decoration:line-through;text-decoration-color:#555;
+        }
+        /*noinspection CssUnusedSymbol*/
+        .chip.chip-removed{
+          border-style:dashed;border-color:#444;background:transparent;color:#888;
+        }
+        /*noinspection CssUnusedSymbol*/
+        .chip.chip-removed:hover{border-color:var(--green-dim);color:var(--green);}
+        .filters-divider{height:1px;background:var(--panel-line);}
+        .removed-wrap{display:none;flex-direction:column;gap:10px;}
+        /*noinspection CssUnusedSymbol*/
+        .no-match{
+          grid-column:1 / -1;
+          text-align:center;padding:50px 20px;color:var(--text-dim);
+          border:1px dashed var(--panel-line);border-radius:14px;
+          font-size:.95rem;
+        }
+
+        .tv-grid{
+          max-width:1100px;margin:0 auto;
+          display:grid;grid-template-columns:repeat(3,1fr);gap:20px;
+        }
+        /*noinspection CssUnusedSymbol*/
+        .tv{
+          background:var(--panel);
+          border:1px solid var(--panel-line);
+          border-radius:14px;
+          overflow:hidden;
+          opacity:0;
+          transform:translateY(14px);
+          animation:tvIn .45s ease forwards;
+        }
+        .tv-screen{
+          aspect-ratio:16/10;
+          background:
+            radial-gradient(circle at 30% 20%, rgba(0,255,127,0.10), transparent 55%),
+            #0d0d0d;
+          display:flex;flex-direction:column;justify-content:space-between;
+          padding:16px;position:relative;
+        }
+        .tv-screen::after{
+          content:"";position:absolute;inset:0;
+          background:repeating-linear-gradient(180deg,rgba(255,255,255,0.015) 0px,rgba(255,255,255,0.015) 1px,transparent 1px,transparent 3px);
+          pointer-events:none;
+        }
+        .tv-screen-top{
+          display:flex;justify-content:space-between;align-items:center;
+        }
+        .screen-num{font-family:'Roboto Mono',monospace;font-size:.7rem;color:#555;}
+        .tv-screen-actions{display:flex;align-items:center;gap:8px;}
+        .rank-chip{
+          font-family:'Roboto Mono',monospace;
+          font-size:.65rem;font-weight:600;letter-spacing:.5px;text-transform:uppercase;
+          padding:4px 9px;border-radius:20px;
+        }
+        /*noinspection CssUnusedSymbol*/
+        .rank-must{background:rgba(0,255,127,0.15);color:var(--green);border:1px solid var(--green-dim);}
+        /*noinspection CssUnusedSymbol*/
+        .rank-good{background:rgba(255,176,32,0.12);color:var(--amber);border:1px solid rgba(255,176,32,0.4);}
+        /*noinspection CssUnusedSymbol*/
+        .rank-fill{background:rgba(255,255,255,0.06);color:#999;border:1px solid var(--gray-chip);}
+        .remove-btn{
+          width:20px;height:20px;border-radius:50%;flex-shrink:0;
+          border:1px solid var(--panel-line);background:transparent;color:#777;
+          font-size:.8rem;line-height:1;cursor:pointer;
+          display:flex;align-items:center;justify-content:center;
+          transition:all .18s ease;position:relative;z-index:1;
+        }
+        .remove-btn:hover{border-color:var(--red);color:var(--red);}
+        .tv-body{margin-top:auto;display:flex;flex-direction:column;gap:5px;}
+        .sport-tag{
+          font-family:'Roboto Mono',monospace;font-size:.66rem;font-weight:600;
+          letter-spacing:.5px;text-transform:uppercase;color:var(--text-dim);
+        }
+        .sport-tag .cat{color:#555;}
+        .matchup{font-size:1.05rem;font-weight:700;line-height:1.25;}
+        .tv-footer{
+          display:flex;justify-content:space-between;align-items:flex-start;gap:10px;
+          padding:12px 16px;border-top:1px solid var(--panel-line);
+          font-family:'Roboto Mono',monospace;font-size:.75rem;color:var(--text-dim);
+        }
+        .tv-footer .chan{color:#fff;text-align:right;line-height:1.5;}
+        @keyframes tvIn{to{opacity:1;transform:translateY(0);}}
+
+        /* ---------- HOW IT WORKS ---------- */
+        .how{padding:70px 6vw;border-top:1px solid var(--panel-line);}
+        .how-inner{max-width:1000px;margin:0 auto;}
+        .how h3{text-align:center;font-size:1.6rem;margin-bottom:44px;}
+        .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:28px;}
+        .step .num{font-family:'Roboto Mono',monospace;color:var(--green);font-size:.8rem;margin-bottom:10px;}
+        .step h4{font-size:1.05rem;margin-bottom:8px;}
+        .step p{color:var(--text-dim);font-size:.9rem;line-height:1.55;}
+
+        /* ---------- PRICING ---------- */
+        .pricing{padding:70px 6vw;border-top:1px solid var(--panel-line);}
+        .pricing h3{text-align:center;font-size:1.6rem;margin-bottom:10px;}
+        .pricing .sub{text-align:center;color:var(--text-dim);font-size:.95rem;margin-bottom:44px;}
+        .plans{display:flex;gap:22px;justify-content:center;flex-wrap:wrap;max-width:900px;margin:0 auto;}
+        .plan{
+          background:var(--panel);border:1px solid var(--panel-line);border-radius:16px;
+          padding:32px 28px;width:270px;text-align:left;position:relative;
+        }
+        .plan.featured{border-color:var(--green-dim);box-shadow:0 0 30px rgba(0,255,127,0.08);}
+        .plan .tag{
+          position:absolute;top:-12px;right:20px;
+          background:var(--green);color:#000;font-size:.68rem;font-weight:700;
+          padding:4px 10px;border-radius:20px;letter-spacing:.5px;text-transform:uppercase;
+        }
+        .plan h4{font-size:1.1rem;margin-bottom:6px;}
+        .plan .price{font-size:2rem;font-weight:900;margin:14px 0 4px;}
+        .plan .price span{font-size:.9rem;color:var(--text-dim);font-weight:400;}
+        .plan ul{list-style:none;margin:20px 0 26px;padding:0;}
+        .plan li{font-size:.85rem;color:var(--text-dim);padding:7px 0;border-top:1px solid var(--panel-line);}
+        .plan li:first-child{border-top:none;}
+        .plan li::before{content:"✓ ";color:var(--green);}
+        .plan .btn{width:100%;text-align:center;display:block;box-sizing:border-box;}
+
+        /* ---------- CTA / FOOTER ---------- */
+        .final-cta{text-align:center;padding:80px 6vw;border-top:1px solid var(--panel-line);}
+        .final-cta h3{font-size:1.8rem;margin-bottom:16px;}
+        .final-cta p{color:var(--text-dim);max-width:480px;margin:0 auto 30px;}
+
+        footer{
+          text-align:center;padding:26px 6vw;border-top:1px solid var(--panel-line);
+          font-size:.85rem;color:#777;
+        }
+        footer a{color:var(--green);text-decoration:none;}
+        footer a:hover{text-decoration:underline;}
+
+        @media(max-width:800px){
+          .tv-grid{grid-template-columns:repeat(2,1fr);}
+        }
+        @media(max-width:520px){
+          .tv-grid{grid-template-columns:1fr;}
+          nav a.navlink{margin-left:16px;}
+          .wall-meta{justify-content:center;text-align:center;}
+        }
+        @media (prefers-reduced-motion: reduce){
+          *{animation:none !important;transition:none !important;}
+        }
+    </style>
+</head>
+<body>
+
+<nav>
+    <div class="brand">LiveLink <span>Rotations</span></div>
+    <div>
+        <a class="navlink" href="#how">How it works</a>
+        <a class="navlink" href="#pricing">Pricing</a>
+    </div>
+</nav>
+
+<header class="hero">
+    <span class="eyebrow">For Bars &amp; Restaurants</span>
+    <h1>Every screen,<br>the <span class="grad">right game.</span></h1>
+    <p class="subtitle">
+        Rotations ranks every game on today's slate by how much your crowd will actually
+        care, then assigns the best one to every TV you've got — automatically.
+    </p>
+    <div class="hero-ctas">
+        <a href="#pricing" class="btn">Start Free Trial</a>
+        <a href="#how" class="btn ghost">See how it works</a>
+    </div>
+</header>
+
+<section class="wall-section">
+    <div class="wall-meta">
+        <h2><b>Tonight's Rotation</b> — Sat, Nov 14</h2>
+        <div class="screen-stepper">
+            <label for="screenCount">Screens</label>
+            <div class="stepper-controls">
+                <button class="step-btn" id="decBtn" aria-label="Fewer screens">&minus;</button>
+                <span id="screenCount">6</span>
+                <button class="step-btn" id="incBtn" aria-label="More screens">&plus;</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="filters">
+        <div class="filter-group">
+            <div class="filter-label">Streaming Apps You Have<small>Tap off any app your bar doesn't subscribe to — we'll stop assigning it to a screen.</small></div>
+            <div class="chip-row" id="appChips"></div>
+        </div>
+        <div class="filters-divider"></div>
+        <div class="filter-group">
+            <div class="filter-label">Leagues in Your Rotation<small>Tap off any league you'd rather skip entirely.</small></div>
+            <div class="subgroup">
+                <div class="sub-label">Pro</div>
+                <div class="chip-row" id="proChips"></div>
+            </div>
+            <div class="subgroup">
+                <div class="sub-label">College</div>
+                <div class="chip-row" id="collegeChips"></div>
+            </div>
+        </div>
+        <div class="filters-divider" id="removedDivider" style="display:none;"></div>
+        <div class="filter-group removed-wrap" id="removedWrap">
+            <div class="filter-label">Removed From Today's List<small>Tap a game to put it back in the rotation.</small></div>
+            <div class="chip-row" id="removedChips"></div>
+        </div>
+    </div>
+
+    <div class="tv-grid" id="tvGrid"></div>
+</section>
+
+<section class="how" id="how">
+    <div class="how-inner">
+        <h3>Three parts. One rotation.</h3>
+        <div class="steps">
+            <div class="step">
+                <div class="num">01</div>
+                <h4>We rank the day</h4>
+                <p>Every game on today's schedule gets scored on rivalry, stakes, and how big a draw it is — not just what's technically "on."</p>
+            </div>
+            <div class="step">
+                <div class="num">02</div>
+                <h4>You set your TVs</h4>
+                <p>Tell us how many screens you've got, which apps you subscribe to, and any leagues or games you'd rather skip. Takes two minutes, once.</p>
+            </div>
+            <div class="step">
+                <div class="num">03</div>
+                <h4>Your rotation builds itself</h4>
+                <p>Every morning, each screen gets its assignment — channel, matchup, and why it made the cut. No more remote-flipping at open.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="pricing" id="pricing">
+    <h3>Simple pricing, no contracts</h3>
+    <p class="sub">Cancel anytime. Built for one bar or a chain of ten.</p>
+    <div class="plans">
+        <div class="plan">
+            <h4>Board</h4>
+            <div class="price">$25<span>/mo</span></div>
+            <ul>
+                <li>Daily ranked schedule</li>
+                <li>Channel &amp; streaming lookup</li>
+                <li>Full slate, every league</li>
+            </ul>
+            <a href="#" class="btn ghost">Get started</a>
+        </div>
+        <div class="plan featured">
+            <span class="tag">Most Popular</span>
+            <h4>Board + Screens</h4>
+            <div class="price">$40<span>/mo</span></div>
+            <ul>
+                <li>Everything in Board</li>
+                <li>Per-TV auto scheduling</li>
+                <li>Regulars' team priority</li>
+                <li>Adjust screen count anytime</li>
+            </ul>
+            <a href="#" class="btn">Get started</a>
+        </div>
+        <div class="plan">
+            <h4>Yearly</h4>
+            <div class="price">$400<span>/yr</span></div>
+            <ul>
+                <li>Board + Screens, full year</li>
+                <li>2 months free vs. monthly</li>
+                <li>Add or drop screens anytime</li>
+            </ul>
+            <a href="#" class="btn ghost">Get started</a>
+        </div>
+    </div>
+</section>
+
+<section class="final-cta">
+    <h3>Stop guessing what to put on.</h3>
+    <p>See tonight's rotation for your bar before you commit to anything.</p>
+    <a href="#pricing" class="btn">Build My Free Rotation</a>
+</section>
+
+<footer>
+    &copy; 2026 LiveLink Sports. <a href="/app-ads.txt">app-ads.txt</a>
+</footer>
+
+<script>
+    // Pool of ranked games. In production this comes from the daily ranking pipeline.
+    // broadcasts: every place this game can be watched. type "cable" is always available;
+    // type "app" only counts as available if that app is active in the Streaming Apps filter.
+    // category: "pro" or "college" — drives which filter subgroup a league shows up in.
+    const gamePoolRaw = [
+      { matchup: "Broncos @ Chiefs", sport: "NFL", category: "pro", rank: "must",
+        broadcasts: [{ type: "cable", label: "ESPN · 206" }, { type: "app", app: "YouTube TV", label: "YouTube TV" }] },
+      { matchup: "Bengals @ Ravens", sport: "NFL", category: "pro", rank: "must",
+        broadcasts: [{ type: "cable", label: "NBC · 204" }, { type: "app", app: "Peacock", label: "Peacock" }] },
+      { matchup: "Wyoming @ Colorado St.", sport: "Football", category: "college", rank: "must",
+        broadcasts: [{ type: "cable", label: "ESPN2 · 209" }] },
+      { matchup: "Rockies @ Dodgers", sport: "MLB", category: "pro", rank: "good",
+        broadcasts: [{ type: "cable", label: "FS1 · 219" }, { type: "app", app: "Prime Video", label: "Prime Video" }] },
+      { matchup: "Avalanche @ Golden Knights", sport: "NHL", category: "pro", rank: "good",
+        broadcasts: [{ type: "cable", label: "ALT · 663" }] },
+      { matchup: "Nuggets @ Suns", sport: "NBA", category: "pro", rank: "good",
+        broadcasts: [{ type: "cable", label: "TNT · 245" }, { type: "app", app: "Max", label: "Max" }] },
+      { matchup: "Wyoming @ Boise St.", sport: "Men's Basketball", category: "college", rank: "good",
+        broadcasts: [{ type: "cable", label: "CBSSN · 221" }] },
+      { matchup: "UFC Prelims", sport: "MMA", category: "pro", rank: "fill",
+        broadcasts: [{ type: "app", app: "ESPN+", label: "ESPN+" }] },
+      { matchup: "PGA Tour — Round 3", sport: "Golf", category: "pro", rank: "fill",
+        broadcasts: [{ type: "cable", label: "Golf Ch. · 218" }, { type: "app", app: "Peacock", label: "Peacock" }] },
+      { matchup: "Rapids @ Sounders", sport: "Soccer", category: "pro", rank: "fill",
+        broadcasts: [{ type: "app", app: "MLS Season Pass", label: "MLS Season Pass" }] },
+      { matchup: "NASCAR — Cup Series", sport: "Motorsports", category: "pro", rank: "fill",
+        broadcasts: [{ type: "cable", label: "USA · 242" }, { type: "app", app: "Fubo", label: "Fubo" }] },
+      { matchup: "ATP Finals", sport: "Tennis", category: "pro", rank: "fill",
+        broadcasts: [{ type: "cable", label: "Tennis Ch. · 217" }] },
+      { matchup: "Arsenal @ Tottenham", sport: "Soccer", category: "pro", rank: "fill",
+        broadcasts: [{ type: "app", app: "Paramount+", label: "Paramount+" }, { type: "app", app: "Fubo", label: "Fubo" }] },
+      { matchup: "Wyoming @ Utah St.", sport: "Women's Basketball", category: "college", rank: "fill",
+        broadcasts: [{ type: "cable", label: "ESPNU · 208" }] },
+      { matchup: "Denver @ North Dakota", sport: "Hockey", category: "college", rank: "fill",
+        broadcasts: [{ type: "cable", label: "NHL Network · 216" }] },
+      { matchup: "Wyoming @ Air Force", sport: "Baseball", category: "college", rank: "fill",
+        broadcasts: [{ type: "app", app: "ESPN+", label: "ESPN+" }] },
+      { matchup: "Texas @ Texas Tech", sport: "Softball", category: "college", rank: "fill",
+        broadcasts: [{ type: "app", app: "ESPN+", label: "ESPN+" }, { type: "app", app: "YouTube TV", label: "YouTube TV" }] },
+    ];
+
+    // Stable IDs so a game stays correctly identified even after filtering/cycling.
+    const gamePool = gamePoolRaw.map((g, i) => ({ ...g, id: i }));
+
+    const rankLabel = { must: "Must-See", good: "Good Watch", fill: "Backup" };
+    const rankClass = { must: "rank-must", good: "rank-good", fill: "rank-fill" };
+
+    const grid = document.getElementById("tvGrid");
+    const countEl = document.getElementById("screenCount");
+    const decBtn = document.getElementById("decBtn");
+    const incBtn = document.getElementById("incBtn");
+    const appChipsEl = document.getElementById("appChips");
+    const proChipsEl = document.getElementById("proChips");
+    const collegeChipsEl = document.getElementById("collegeChips");
+    const removedWrap = document.getElementById("removedWrap");
+    const removedDivider = document.getElementById("removedDivider");
+    const removedChipsEl = document.getElementById("removedChips");
+
+    const MIN_SCREENS = 1;
+    const MAX_SCREENS = 16;
+    let screenCount = 6;
+
+    // Default: assume the bar has every app, every league is in rotation, nothing removed yet.
+    const allApps = [...new Set(gamePool.flatMap(g => g.broadcasts.filter(b => b.type === "app").map(b => b.app)))];
+    const proSports = [...new Set(gamePool.filter(g => g.category === "pro").map(g => g.sport))];
+    const collegeSports = [...new Set(gamePool.filter(g => g.category === "college").map(g => g.sport))];
+    const activeApps = new Set(allApps);
+    const activeSports = new Set([...proSports, ...collegeSports]);
+    const excludedGameIds = new Set();
+
+    function buildChips(container, items, activeSet, onToggle){
+      container.innerHTML = "";
+      items.forEach(item => {
+        const chip = document.createElement("button");
+        chip.type = "button";
+        chip.className = "chip" + (activeSet.has(item) ? "" : " chip-off");
+        chip.textContent = item;
+        chip.addEventListener("click", () => {
+          if (activeSet.has(item)) activeSet.delete(item);
+          else activeSet.add(item);
+          chip.classList.toggle("chip-off");
+          onToggle();
+        });
+        container.appendChild(chip);
+      });
+    }
+
+    function availableBroadcasts(g){
+      return g.broadcasts.filter(b => b.type === "cable" || activeApps.has(b.app));
+    }
+
+    function getFilteredPool(){
+      return gamePool.filter(g =>
+        activeSports.has(g.sport) &&
+        !excludedGameIds.has(g.id) &&
+        availableBroadcasts(g).length > 0
+      );
+    }
+
+    function excludeGame(id){
+      excludedGameIds.add(id);
+      renderGrid(screenCount);
+      renderRemovedChips();
+    }
+
+    function restoreGame(id){
+      excludedGameIds.delete(id);
+      renderGrid(screenCount);
+      renderRemovedChips();
+    }
+
+    function renderRemovedChips(){
+      const removedGames = gamePool.filter(g => excludedGameIds.has(g.id));
+      if (removedGames.length === 0){
+        removedWrap.style.display = "none";
+        removedDivider.style.display = "none";
+        removedChipsEl.innerHTML = "";
+        return;
+      }
+      removedWrap.style.display = "flex";
+      removedDivider.style.display = "block";
+      removedChipsEl.innerHTML = "";
+      removedGames.forEach(g => {
+        const chip = document.createElement("button");
+        chip.type = "button";
+        chip.className = "chip chip-removed";
+        chip.textContent = "+ " + g.matchup;
+        chip.addEventListener("click", () => restoreGame(g.id));
+        removedChipsEl.appendChild(chip);
+      });
+    }
+
+    function renderGrid(n){
+      grid.innerHTML = "";
+      const pool = getFilteredPool();
+
+      if (pool.length === 0){
+        const msg = document.createElement("div");
+        msg.className = "no-match";
+        msg.textContent = "No games match your current filters — turn an app, league, or removed game back on above.";
+        grid.appendChild(msg);
+        return;
+      }
+
+      for (let i = 0; i < n; i++){
+        const g = pool[i % pool.length];
+        const catLabel = g.category === "college" ? "College" : "Pro";
+        const sources = availableBroadcasts(g).map(b => b.label).join(" · ");
+        const tv = document.createElement("div");
+        tv.className = "tv";
+        tv.style.animationDelay = (i * 0.06) + "s";
+        tv.innerHTML = `
+          <div class="tv-screen">
+            <div class="tv-screen-top">
+              <div class="screen-num">SCREEN ${i + 1}</div>
+              <div class="tv-screen-actions">
+                <span class="rank-chip ${rankClass[g.rank]}">${rankLabel[g.rank]}</span>
+                <button class="remove-btn" data-game-id="${g.id}" aria-label="Remove this game from today's list">&times;</button>
+              </div>
+            </div>
+            <div class="tv-body">
+              <span class="sport-tag">${g.sport} <span class="cat">· ${catLabel}</span></span>
+              <div class="matchup">${g.matchup}</div>
+            </div>
+          </div>
+          <div class="tv-footer">
+            <span>Watch on</span>
+            <span class="chan">${sources}</span>
+          </div>
+        `;
+        grid.appendChild(tv);
+      }
+
+      grid.querySelectorAll(".remove-btn").forEach(btn => {
+        btn.addEventListener("click", () => excludeGame(parseInt(btn.dataset.gameId, 10)));
+      });
+    }
+
+    function updateButtons(){
+      decBtn.disabled = screenCount <= MIN_SCREENS;
+      incBtn.disabled = screenCount >= MAX_SCREENS;
+    }
+
+    decBtn.addEventListener("click", () => {
+      if (screenCount > MIN_SCREENS){
+        screenCount--;
+        countEl.textContent = screenCount;
+        renderGrid(screenCount);
+        updateButtons();
+      }
+    });
+
+    incBtn.addEventListener("click", () => {
+      if (screenCount < MAX_SCREENS){
+        screenCount++;
+        countEl.textContent = screenCount;
+        renderGrid(screenCount);
+        updateButtons();
+      }
+    });
+
+    buildChips(appChipsEl, allApps, activeApps, () => renderGrid(screenCount));
+    buildChips(proChipsEl, proSports, activeSports, () => renderGrid(screenCount));
+    buildChips(collegeChipsEl, collegeSports, activeSports, () => renderGrid(screenCount));
+
+    renderGrid(screenCount);
+    updateButtons();
+</script>
+
+</body>
+</html>
